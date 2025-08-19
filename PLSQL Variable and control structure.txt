@@ -1,0 +1,236 @@
+--------------------------PL/SQL ---------------------
+
+---plsql stands for procedural language for strucured query language.
+---By developing plsql program we can comunicate with ORACLE DB.
+
+--Advantages :
+--improved performance
+--Provide control struture
+--provides resuablity
+--better security 
+
+--syntax: 
+Declare 
+         <Declare the variable>  ----declaration aprt
+begin 
+         <Statements>    ---execution part 
+end;
+/
+
+* dbms_output.put_line() 
+dbms_output is a package. it provides put_line () procedure . put_line() procedure is used to print message on output.
+
+Ex : dbms_output.put_line('hello world');  -----prints hello world
+
+* set severOutput on : 
+
+by default,message are not sent to output screen. to send messages to outputs execute 'Set serveroutput on ' command.
+
+
+
+*Datatypes in plsql : 
+
+Number(p)
+Number(p,s)
+Integer 
+Int 
+Boolean
+date 
+Timestamp 
+Char(n)
+Varchar2(n)
+Bfile
+BLOB
+
+
+--Declaring a Variable: 
+     <Variable_name><datatype>;
+     
+    x Number(2);
+    d date 
+    a varchar2(10);
+    
+ --Assigning value to the variable 
+ 
+ <Variable_name> := <value>;
+ 
+ x := 20;
+ y := 19-Aug-2025;
+ a :='Siddhesh';
+ 
+ 
+--reading value at run time 
+
+prefix variable name with & no read the input at run-time
+Ex:  x:=&x;
+
+------------ConTrol Structure in PLsql ------------
+
+Control struture is used to control the flow of excution of statements.
+To transfer the control to our desired location , we use control structures.
+
+1) Conditional control structure : used to execute the statments based on conditions 
+
+If.....then
+if...then...else
+if...then...elsif
+nested if 
+case 
+
+2) Looping control strutures : used  to executes the statements repeatedly.
+
+simple loop
+while loop
+for loop
+
+3) jumping control structures : used to jump out of loop or to specified label.
+
+Goto
+exit
+exit when
+
+-----------------example programs --------------------------
+
+----1)program to check wherther no is even or odd
+
+declare 
+    a int;
+begin 
+   a := &a; 
+if mod(a,2)=0 then 
+ dbms_output.put_line('Number is even');
+ else  
+  dbms_output.put_line('Number is Odd');
+end if;
+end;
+/
+
+set serveroutput on;
+
+
+---2)write a progrm to find the factorial of number 
+
+declare 
+     n number;
+     fact number :=1; 
+begin  
+        n :=&n;
+      for i in 1..n loop 
+      fact := fact *i ;
+      end loop;
+       dbms_output.put_line ('factorial of number'||  n  ||'is : '|| Fact);
+    end;
+    /
+    
+---3) program to check whether the given number is positive negative or zero
+
+declare 
+        n int;
+begin
+        n:=&n;
+              if  n>0 then 
+                    dbms_output.put_line('number is positive');
+                elsif n<0 then 
+                    dbms_output.put_line('number is negative');
+                else  
+                  dbms_output.put_line ('Number is zero');
+       end if ;
+end;
+/
+----4)program to display weekday name of given date
+
+declare 
+ x date ;
+ 
+ begin 
+  x:='&x';
+  dbms_output.put_line(to_char(x,'day'));
+  end;
+  /
+  
+---5) program to finf biggest in three differnet numbers 
+
+declare 
+  x int;
+  y int;
+  z int;
+begin 
+ x:=&x;
+ y:=&y;
+ z:=&z;
+ 
+ if x>y then 
+        if x>z then
+        dbms_output.put_line ('X is big');
+        else 
+        dbms_output.put_line ('z is big');
+        end if ;
+    
+    else 
+    
+     if y>z then 
+            dbms_output.put_line('y is big');
+            else 
+            dbms_output.put_line('z is big');
+            end if ;
+        end if ;
+     end;
+    /
+    
+----6) prpgram to print numbers from 1 to 10 using simple loop
+
+declare 
+ x int := 1;
+ 
+ begin 
+       loop
+         dbms_output.put_line(x);
+         x:=x+1;
+         exit when x>10;
+         end loop;
+ end ;
+ /
+ 
+ ----7 ) program to print first n numbers using while loop
+ 
+ declare 
+   i integer :=1 ;
+   n integer;
+begin 
+    n:=&n;
+        while i<=n
+    loop
+       dbms_output.put_line(i);
+         i:=i+1;
+    end loop;
+ end;
+ /
+ 
+--- 8)program to print numbers 1 to 10 using for loop
+begin 
+     for i in 1..10
+  loop
+      dbms_output.put_line(i);
+    end loop;
+  end;
+  /
+  
+ ---9) program to print numbers 5 to 1 using for loop
+begin 
+     for i in reverse 1..5
+   loop
+       dbms_output.put_line(i);
+      end loop;
+    end;
+/  
+
+--10)prorgam to demonstrate exit when
+
+begin
+  for i in 1..10
+    loop
+     dbms_output.put_line(i);
+    exit when i=5;
+  end loop;
+end;
+/
